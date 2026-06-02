@@ -1,0 +1,822 @@
+run command
+cd AgroFarmer
+ uvicorn server:app --reload
+
+frontend---------
+ cd AgroConnectApp
+ npx expo start -c
+
+
+
+#---------------------------------------------------------tblFarmerRegister--------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblFarmerRegister
+
+(POST) http://127.0.0.1:8000/savetblFarmerRegister
+
+{
+ "nvcharFullName": "Sanchi Jamkar",
+ "nvcharPhoneNumber": "9876543210",
+ "nvcharEmail": "sanchi@gmail.com",
+ "nvcharPassword": "123456",
+ "nvcharProfilePhotoUrl": "",
+ "intCityId": "12236",
+ "intstateId": "2021",
+ "intcountryId": "31",
+ "nvcharFarmingType": "Organic",
+ "nvcharPreferredLanguage": "Marathi",
+ "ynPhoneVerified": false,
+ "nvcharDescription": "Farmer from Pune"
+}
+
+(POST) http://127.0.0.1:8000/edittblFarmerRegister
+{
+        "nvcharFullName": "Sanchi Jamkar",
+        "nvcharPhoneNumber": "9876543210",
+        "nvcharEmail": "sanchi@gmail.com",
+        "nvcharPassword": "123456",
+        "nvcharProfilePhotoUrl": "",
+        "intCityId": "12236",
+        "intstateId": "2021",
+        "intcountryId": "31",
+        "nvcharFarmingType": "Organic",
+        "nvcharPreferredLanguage": "Marathi",
+        "ynPhoneVerified": false,
+        "nvcharDescription": "Farmer from Pune",
+        "dtDateOfCreation": "2026-03-09T13:40:06.585460",
+        "dtDateofModification": null,
+        "user_metadata": null,
+        "app_metadata": null,
+        "ynDeleted": false,
+        "id": 1
+    }
+
+(POST) http://127.0.0.1:8000/GettblFarmerRegisterByCityId
+{
+    "intCityId": "12236"
+}
+
+(POST) http://127.0.0.1:8000/GettblFarmerRegisterByintstateId
+{
+    "intstateId": "2021"
+}
+
+(POST) http://127.0.0.1:8000/updateFarmerPhoneVerification
+{
+ "nvcharPhoneNumber": "9876543210"
+}
+
+(POST) http://127.0.0.1:8000/deletetblFarmerRegister
+{
+ "id": 1
+}
+
+(POST) http://127.0.0.1:8000/uploadtblFarmerRegisterProfilePictureWithMeta
+KEY                TYPE     VALUE
+---------------------------------------
+image              File     (Select Image)
+AddClient_id       Text     1
+
+
+#-------------------------------------------------------tblFarmerLogin------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblFarmerLogin
+
+(POST) http://127.0.0.1:8000/savetblFarmerLogin
+{
+ "nvcharFullName": "Sanchi Jamkar",
+ "nvcharPhoneNumber": "9876543210",
+ "nvcharEmail": "sanchi@gmail.com",
+ "nvcharPassword": "123456",
+ "intCityId": "12236",
+ "intstateId": "2021",
+ "intcountryId": "31",
+ "intPhoneVerified": true,
+ "intEmailVerified": true,
+ "VerificationStatus": 1
+}
+
+(POST) http://127.0.0.1:8000/edittblFarmerLogin
+{
+        "nvcharFullName": "Sanchi Jamkar",
+        "nvcharPhoneNumber": "9876543210",
+        "nvcharEmail": "sanchi@gmail.com",
+        "nvcharPassword": "123456",
+        "intCityId": "12236",
+        "intstateId": "2021",
+        "intcountryId": "31",
+        "intPhoneVerified": true,
+        "intEmailVerified": true,
+        "VerificationStatus": 1,
+        "dtDateOfCreation": "2026-03-09T13:52:56.510816",
+        "dtDateofModification": null,
+        "user_metadata": null,
+        "app_metadata": null,
+        "ynDeleted": false,
+        "id": 1
+    }
+
+
+(POST)http://127.0.0.1:8000/GettblFarmerLoginFlexible
+{
+ "identifier": "9876543210",-------------------Login with Phone number
+ "nvcharPassword": "123456"
+}
+
+{
+ "identifier": "sanchi@gmail.com",--------------login with email
+ "nvcharPassword": "123456"
+}
+
+
+(POST) http://127.0.0.1:8000/UpdateFarmerPassword ------------------------Forgot Password api
+{
+ "nvcharPhoneNumber": "9876543210",
+ "nvcharPassword": "new123"
+}
+
+
+(POST)http://127.0.0.1:8000/GettblFarmerLoginById
+{
+    "id" : 1
+}
+
+(POST) http://127.0.0.1:8000/deletetblFarmerLogin
+{
+ "id": 1
+}
+
+#------------------------------------------------------------#tblLanguage---------------------------------------
+(GET) http://127.0.0.1:8000/GettableLanguage
+
+(POST) http://127.0.0.1:8000/savetblLanguage
+{
+  "languagename": "Marathi",
+  "nvcharDescription": "Local language of Maharashtra"
+}
+
+(POST) http://127.0.0.1:8000/GettblLanguageById
+{
+    "id" : 2
+}
+
+
+#-------------------------------------------------------tblCrop------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblCrop
+
+(POST) http://127.0.0.1:8000/GettblCropByCategoryId
+{
+    "intCropCategoryId": 1
+}
+
+(POST) http://127.0.0.1:8000/savetblCrop
+{
+ "intFarmerId": 1,
+ "nvcharCropName": "Organic Banana",
+ "intCropCategoryId": 2,
+ "floatQuantity": 150,
+ "floatPricePerKg": 3.5,
+ "dtHarvestDate": "2026-04-01",
+ "nvcharDescription": "Fresh organic bananas",
+ "nvcharLocation": "Pune",
+ "intQualityGradeId": 1,
+ "ynOrganic": true,
+ "nvcharCropImageUrl": "banana.jpg"
+}
+
+(POST) http://127.0.0.1:8000/edittblCrop
+{
+        "intFarmerId": 1,
+        "nvcharCropName": "Organic Banana",
+        "intCropCategoryId": 2,
+        "floatQuantity": 150.0,
+        "floatPricePerKg": 3.5,
+        "dtHarvestDate": "2026-04-01",
+        "nvcharDescription": "Fresh organic bananas",
+        "nvcharLocation": "Pune",
+        "intQualityGradeId": 1,
+        "ynOrganic": true,
+        "nvcharCropImageUrl": "banana.jpg",
+        "nvcharStatus": "ACTIVE",
+        "dtDateOfCreation": "2026-03-10T12:10:33.563383",
+        "dtDateofModification": null,
+        "ynDeleted": false,
+        "id": 1
+    }
+
+(POST) http://127.0.0.1:8000/deletetblCrop
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblOrder------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblOrder
+
+(POST) http://127.0.0.1:8000/GettblOrderByFarmerId
+{
+    "intFarmerId": 1
+}
+
+(POST) http://127.0.0.1:8000/GettblOrderByBuyerId
+{
+    "intBuyerId": 2
+}
+
+(POST) http://127.0.0.1:8000/savetblOrder
+{
+    "nvcharOrderNumber": "ORD-001",
+    "intFarmerId": 1,
+    "intBuyerId": 2,
+    "intCropId": 1,
+    "intQuantity": 100,
+    "intUnitPrice": 500,
+    "intTotalPrice": 50000,
+    "nvcharStatus": "Pending",
+    "nvcharDeliveryAddress": "Pune, Maharashtra"
+}
+
+(POST) http://127.0.0.1:8000/edittblOrder
+{
+    "id": 1,
+    "nvcharOrderNumber": "ORD-001",
+    "intFarmerId": 1,
+    "intBuyerId": 2,
+    "intCropId": 1,
+    "intQuantity": 100,
+    "intUnitPrice": 500,
+    "intTotalPrice": 50000,
+    "nvcharStatus": "Confirmed",
+    "nvcharDeliveryAddress": "Pune, Maharashtra",
+    "dtDateOfCreation": "2026-03-09T13:40:06.585460",
+    "dtDateofModification": null,
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblOrder
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblChatRoom------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblChatRoom
+
+(POST) http://127.0.0.1:8000/savetblChatRoom
+{
+    "nvcharRoomName": "Farmer Discussion Group",
+    "intCreatedBy": 1,
+    "intParticipantCount": 5,
+    "nvcharRoomType": "Group"
+}
+
+(POST) http://127.0.0.1:8000/edittblChatRoom
+{
+    "id": 1,
+    "nvcharRoomName": "Farmer Discussion Group",
+    "intCreatedBy": 1,
+    "intParticipantCount": 5,
+    "nvcharRoomType": "Group",
+    "dtDateOfCreation": "2026-03-09T13:40:06.585460",
+    "dtDateofModification": null,
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblChatRoom
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblChatMessage------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblChatMessage
+
+(POST) http://127.0.0.1:8000/savetblChatMessage
+{
+    "intChatRoomId": 1,
+    "intSenderId": 1,
+    "nvcharMessage": "Hello everyone!",
+    "intIsRead": 0,
+    "nvcharMessageType": "Text"
+}
+
+(POST) http://127.0.0.1:8000/edittblChatMessage
+{
+    "id": 1,
+    "intChatRoomId": 1,
+    "intSenderId": 1,
+    "nvcharMessage": "Hello everyone!",
+    "intIsRead": 1,
+    "nvcharMessageType": "Text",
+    "dtDateOfCreation": "2026-03-09T13:40:06.585460",
+    "dtDateofModification": null,
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblChatMessage
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblCropHealthScan------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblCropHealthScan
+
+(POST) http://127.0.0.1:8000/GettblCropHealthScanByFarmerId
+{
+    "intFarmerId": 1
+}
+
+(POST) http://127.0.0.1:8000/savetblCropHealthScan
+{
+    "intCropId": 1,
+    "intFarmerId": 1,
+    "nvcharDiseaseDetected": "Leaf rust",
+    "intSeverity": 3,
+    "intHealthScore": 65,
+    "nvcharImagePath": "/uploads/health_scan_001.jpg",
+    "nvcharTreatmentRecommendation": "Apply fungicide treatment"
+}
+
+(POST) http://127.0.0.1:8000/edittblCropHealthScan
+{
+    "id": 1,
+    "intCropId": 1,
+    "intFarmerId": 1,
+    "nvcharDiseaseDetected": "Leaf rust",
+    "intSeverity": 2,
+    "intHealthScore": 75,
+    "nvcharImagePath": "/uploads/health_scan_001.jpg",
+    "nvcharTreatmentRecommendation": "Apply fungicide treatment",
+    "dtDateOfCreation": "2026-03-09T13:40:06.585460",
+    "dtDateofModification": null,
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblCropHealthScan
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblWeatherForecast------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblWeatherForecast
+
+(POST) http://127.0.0.1:8000/GettblWeatherForecastByLocationId
+{
+    "intLocationId": 1
+}
+
+(POST) http://127.0.0.1:8000/savetblWeatherForecast
+{
+    "intLocationId": 1,
+    "intTemperature": 28,
+    "intMinTemperature": 22,
+    "intMaxTemperature": 35,
+    "intHumidity": 65,
+    "intRainfallProbability": 30,
+    "intWindSpeed": 12,
+    "nvcharWeatherCondition": "Partly Cloudy"
+}
+
+(POST) http://127.0.0.1:8000/edittblWeatherForecast
+{
+    "id": 1,
+    "intLocationId": 1,
+    "intTemperature": 30,
+    "intMinTemperature": 24,
+    "intMaxTemperature": 36,
+    "intHumidity": 70,
+    "intRainfallProbability": 45,
+    "intWindSpeed": 15,
+    "nvcharWeatherCondition": "Rainy",
+    "dtDateOfCreation": "2026-03-09T13:40:06.585460",
+    "dtDateofModification": null,
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblWeatherForecast
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblNotification------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblNotification
+
+(POST) http://127.0.0.1:8000/GettblNotificationByFarmerId
+{
+    "intFarmerId": 1
+}
+
+(POST) http://127.0.0.1:8000/savetblNotification
+{
+    "intFarmerId": 1,
+    "nvcharTitle": "Order Confirmation",
+    "nvcharMessage": "Your order has been confirmed",
+    "intIsRead": 0,
+    "intPriority": 1,
+    "nvcharRelatedEntity": "Order",
+    "intRelatedEntityId": 1
+}
+
+(POST) http://127.0.0.1:8000/edittblNotification
+{
+    "id": 1,
+    "intFarmerId": 1,
+    "nvcharTitle": "Order Confirmation",
+    "nvcharMessage": "Your order has been confirmed",
+    "intIsRead": 1,
+    "intPriority": 1,
+    "nvcharRelatedEntity": "Order",
+    "intRelatedEntityId": 1,
+    "dtDateOfCreation": "2026-03-09T13:40:06.585460",
+    "dtDateofModification": null,
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblNotification
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------mstCropCategory------------------------------------------
+
+(GET) http://127.0.0.1:8000/GetmstCropCategory
+
+(POST) http://127.0.0.1:8000/savemstCropCategory
+{
+    "nvcharCategoryName": "Cereals",
+    "nvcharCategoryCode": "CRL",
+    "nvcharDescription": "Cereal crops like wheat, rice, maize"
+}
+
+(POST) http://127.0.0.1:8000/editmstCropCategory
+{
+    "id": 1,
+    "nvcharCategoryName": "Cereals",
+    "nvcharCategoryCode": "CRL",
+    "nvcharDescription": "Cereal crops like wheat, rice, maize",
+    "dtDateOfCreation": "2026-03-09T13:40:06.585460",
+    "dtDateofModification": null,
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletemstCropCategory
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------mstCropQualityGrade------------------------------------------
+
+(GET) http://127.0.0.1:8000/GetmstCropQualityGrade
+
+(POST) http://127.0.0.1:8000/savemstCropQualityGrade
+{
+    "nvcharGradeName": "Premium",
+    "nvcharGradeCode": "PRM",
+    "intQualityScore": 90,
+    "nvcharDescription": "Premium quality crop with high yield"
+}
+
+(POST) http://127.0.0.1:8000/editmstCropQualityGrade
+{
+    "id": 1,
+    "nvcharGradeName": "Premium",
+    "nvcharGradeCode": "PRM",
+    "intQualityScore": 90,
+    "nvcharDescription": "Premium quality crop with high yield",
+    "dtDateOfCreation": "2026-03-09T13:40:06.585460",
+    "dtDateofModification": null,
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletemstCropQualityGrade
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------mstLocation------------------------------------------
+
+(GET) http://127.0.0.1:8000/GetmstLocation
+
+(POST) http://127.0.0.1:8000/GetmstLocationByCityId
+{
+    "intCityId": 12236
+}
+
+(POST) http://127.0.0.1:8000/savemstLocation
+{
+    "nvcharLocationName": "Pune Central",
+    "nvcharLocationCode": "PNC",
+    "intCityId": 12236,
+    "intStateId": 2021,
+    "intCountryId": 31,
+    "fltLatitude": 18.5204,
+    "fltLongitude": 73.8567,
+    "nvcharAddress": "Central Pune, Maharashtra"
+}
+
+
+(POST) http://127.0.0.1:8000/editmstLocation
+{
+    "id": 1,
+    "nvcharLocationName": "Pune Central",
+    "nvcharLocationCode": "PNC",
+    "intCityId": 12236,
+    "intStateId": 2021,
+    "intCountryId": 31,
+    "fltLatitude": 18.5204,
+    "fltLongitude": 73.8567,
+    "nvcharAddress": "Central Pune, Maharashtra",
+    "dtDateOfCreation": "2026-03-09T13:40:06.585460",
+    "dtDateofModification": null,
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletemstLocation
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblCropImages------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblCropImages
+
+(POST) http://127.0.0.1:8000/GettblCropImagesByCropId
+{
+    "intCropId": 1
+}
+
+(POST) http://127.0.0.1:8000/savetblCropImages
+{
+    "intCropId": 1,
+    "nvcharImageUrl": "https://example.com/crop_image_001.jpg",
+    "ynPrimary": true
+}
+
+(POST) http://127.0.0.1:8000/uploadtblCropImageWithMeta
+KEY                TYPE     VALUE
+---------------------------------------
+image              File     (Select Image)
+intCropId          Text     1
+
+(POST) http://127.0.0.1:8000/edittblCropImages
+{
+    "id": 1,
+    "intCropId": 1,
+    "nvcharImageUrl": "https://example.com/crop_image_updated.jpg",
+    "ynPrimary": true,
+    "dtCreatedDatetime": "2026-03-10T10:15:30.123456",
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblCropImages
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblFavoriteCrop------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblFavoriteCrop
+
+(POST) http://127.0.0.1:8000/GettblFavoriteCropByUserId
+{
+    "intUserId": 2
+}
+
+(POST) http://127.0.0.1:8000/savetblFavoriteCrop
+{
+    "intUserId": 2,
+    "intCropId": 1
+}
+
+(POST) http://127.0.0.1:8000/edittblFavoriteCrop
+{
+    "id": 1,
+    "intUserId": 2,
+    "intCropId": 1,
+    "dtCreatedDatetime": "2026-03-10T14:22:15.654321",
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblFavoriteCrop
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblOrderStatus------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblOrderStatus
+
+(POST) http://127.0.0.1:8000/GettblOrderStatusByOrderId
+{
+    "intOrderId": 1
+}
+
+(POST) http://127.0.0.1:8000/savetblOrderStatus
+{
+    "intOrderId": 1,
+    "nvcharStatus": "Pending",
+    "nvcharDescription": "Order received and pending confirmation"
+}
+
+(POST) http://127.0.0.1:8000/edittblOrderStatus
+{
+    "id": 1,
+    "intOrderId": 1,
+    "nvcharStatus": "Confirmed",
+    "nvcharDescription": "Order confirmed by farmer",
+    "dtStatusDatetime": "2026-03-10T16:45:20.789123",
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblOrderStatus
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblTransaction------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblTransaction
+
+(POST) http://127.0.0.1:8000/GettblTransactionByOrderId
+{
+    "intOrderId": 1
+}
+
+(POST) http://127.0.0.1:8000/savetblTransaction
+{
+    "intOrderId": 1,
+    "nvcharTransactionNo": "TXN-20260310-001",
+    "floatAmount": 5000.50,
+    "nvcharPaymentMethod": "Credit Card",
+    "nvcharPaymentStatus": "Completed"
+}
+
+(POST) http://127.0.0.1:8000/edittblTransaction
+{
+    "id": 1,
+    "intOrderId": 1,
+    "nvcharTransactionNo": "TXN-20260310-001",
+    "floatAmount": 5000.50,
+    "nvcharPaymentMethod": "Credit Card",
+    "nvcharPaymentStatus": "Completed",
+    "dtTransactionDate": "2026-03-10T17:30:45.456789",
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblTransaction
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblFarmerLocation------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblFarmerLocation
+
+(POST) http://127.0.0.1:8000/GettblFarmerLocationByFarmerId
+{
+    "intFarmerId": 1
+}
+
+(POST) http://127.0.0.1:8000/savetblFarmerLocation
+{
+    "intFarmerId": 1,
+    "floatLatitude": 18.5204,
+    "floatLongitude": 73.8567,
+    "nvcharAddress": "Farm Plot A, Pune, Maharashtra 411001"
+}
+
+(POST) http://127.0.0.1:8000/edittblFarmerLocation
+{
+    "id": 1,
+    "intFarmerId": 1,
+    "floatLatitude": 18.5250,
+    "floatLongitude": 73.8600,
+    "nvcharAddress": "Farm Plot A, Pune, Maharashtra 411001",
+    "dtUpdatedDatetime": "2026-03-10T18:20:10.123456",
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblFarmerLocation
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblFarmerRating------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblFarmerRating
+
+(POST) http://127.0.0.1:8000/GettblFarmerRatingByFarmerId
+{
+    "intFarmerId": 1
+}
+
+(POST) http://127.0.0.1:8000/savetblFarmerRating
+{
+    "intFarmerId": 1,
+    "intUserId": 2,
+    "floatRating": 4.5,
+    "nvcharReview": "Excellent quality crops and great service"
+}
+
+(POST) http://127.0.0.1:8000/edittblFarmerRating
+{
+    "id": 1,
+    "intFarmerId": 1,
+    "intUserId": 2,
+    "floatRating": 4.8,
+    "nvcharReview": "Excellent quality crops and great service. Very reliable.",
+    "dtCreatedDatetime": "2026-03-10T19:15:30.987654",
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblFarmerRating
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblCourierLocation------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblCourierLocation
+
+(POST) http://127.0.0.1:8000/GettblCourierLocationByOrderId
+{
+    "intOrderId": 1
+}
+
+(POST) http://127.0.0.1:8000/savetblCourierLocation
+{
+    "intOrderId": 1,
+    "floatLatitude": 18.5320,
+    "floatLongitude": 73.8456
+}
+
+(POST) http://127.0.0.1:8000/edittblCourierLocation
+{
+    "id": 1,
+    "intOrderId": 1,
+    "floatLatitude": 18.5380,
+    "floatLongitude": 73.8520,
+    "dtUpdatedDatetime": "2026-03-10T20:05:15.654321",
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblCourierLocation
+{
+    "id": 1
+}
+
+
+#-------------------------------------------------------tblSupportTicket------------------------------------------
+
+(GET) http://127.0.0.1:8000/GettblSupportTicket
+
+(POST) http://127.0.0.1:8000/GettblSupportTicketByUserId
+{
+    "intUserId": 2
+}
+
+(POST) http://127.0.0.1:8000/savetblSupportTicket
+{
+    "intUserId": 2,
+    "nvcharSubject": "Issue with crop delivery",
+    "nvcharMessage": "The crops delivered were not in good condition",
+    "nvcharStatus": "Open"
+}
+
+(POST) http://127.0.0.1:8000/edittblSupportTicket
+{
+    "id": 1,
+    "intUserId": 2,
+    "nvcharSubject": "Issue with crop delivery",
+    "nvcharMessage": "The crops delivered were not in good condition. Request for refund.",
+    "nvcharStatus": "In Progress",
+    "dtCreatedDatetime": "2026-03-10T21:30:45.123456",
+    "ynDeleted": false
+}
+
+(POST) http://127.0.0.1:8000/deletetblSupportTicket
+{
+    "id": 1
+}
+
+
